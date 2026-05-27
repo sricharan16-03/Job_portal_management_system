@@ -1,0 +1,28 @@
+node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+application.properties
+!application-example.properties
+
+# Runtime uploads and generated files
+uploads/
+backend/uploads/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
