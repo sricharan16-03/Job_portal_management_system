@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { authAPI } from '../api/api'
 import { useAuth } from '../context/AuthContext'
-import { auth, googleProvider } from '../firebase'
+import { auth, googleProvider, missingFirebaseEnv } from '../firebase'
 import { signInWithPopup } from 'firebase/auth'
 import toast from 'react-hot-toast'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
@@ -33,6 +33,12 @@ export default function Login() {
   }
 
   const handleGoogleSignIn = async () => {
+    if (!auth || !googleProvider) {
+      toast.error(
+        `Firebase not configured. Add ${missingFirebaseEnv.join(', ')} to frontend/.env.`
+      )
+      return
+    }
     setGoogleLoading(true)
     try {
       const result = await signInWithPopup(auth, googleProvider)
@@ -52,7 +58,7 @@ export default function Login() {
       if (err.code === 'auth/popup-closed-by-user') {
         toast.error('Sign-in cancelled')
       } else if (err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.') {
-        toast.error('Firebase not configured. Please update firebase.js with your credentials.')
+        toast.error('Firebase API key is invalid. Check frontend/.env.')
       } else {
         toast.error(err.response?.data?.message || 'Google sign-in failed')
       }
