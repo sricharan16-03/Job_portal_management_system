@@ -1,7 +1,7 @@
 package com.jobportal.service;
 
-import com.jobportal.dto.ApplicationRequest;
-import com.jobportal.dto.ApplicationResponse;
+import com.jobportal.dto.ApiModels.ApplicationRequest;
+import com.jobportal.dto.ApiModels.ApplicationResponse;
 import com.jobportal.entity.Application;
 import com.jobportal.entity.Job;
 import com.jobportal.entity.User;

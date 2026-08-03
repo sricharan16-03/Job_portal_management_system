@@ -32,6 +32,7 @@ public class Application {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private Status status = Status.APPLIED;
 
     @Column(columnDefinition = "TEXT")

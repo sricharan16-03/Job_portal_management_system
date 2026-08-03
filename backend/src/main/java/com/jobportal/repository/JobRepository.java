@@ -16,8 +16,6 @@ public interface JobRepository extends JpaRepository<Job, Long> {
 
     List<Job> findByEmployer(User employer);
 
-    List<Job> findByEmployerAndActiveTrue(User employer);
-
     @Query("SELECT j FROM Job j WHERE j.active = true AND " +
            "(:category IS NULL OR j.category = :category) AND " +
            "(:location IS NULL OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%'))) AND " +

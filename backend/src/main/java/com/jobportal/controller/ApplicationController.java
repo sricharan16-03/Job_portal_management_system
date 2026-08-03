@@ -1,7 +1,7 @@
 package com.jobportal.controller;
 
-import com.jobportal.dto.ApplicationRequest;
-import com.jobportal.dto.ApplicationResponse;
+import com.jobportal.dto.ApiModels.ApplicationRequest;
+import com.jobportal.dto.ApiModels.ApplicationResponse;
 import com.jobportal.service.ApplicationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

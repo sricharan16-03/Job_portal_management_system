@@ -1,9 +1,9 @@
 package com.jobportal.controller;
 
-import com.jobportal.dto.AuthResponse;
-import com.jobportal.dto.GoogleAuthRequest;
-import com.jobportal.dto.LoginRequest;
-import com.jobportal.dto.RegisterRequest;
+import com.jobportal.dto.ApiModels.AuthResponse;
+import com.jobportal.dto.ApiModels.GoogleAuthRequest;
+import com.jobportal.dto.ApiModels.LoginRequest;
+import com.jobportal.dto.ApiModels.RegisterRequest;
 import com.jobportal.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

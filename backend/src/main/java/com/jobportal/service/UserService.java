@@ -1,7 +1,7 @@
 package com.jobportal.service;
 
-import com.jobportal.dto.UpdateProfileRequest;
-import com.jobportal.dto.UserResponse;
+import com.jobportal.dto.ApiModels.UpdateProfileRequest;
+import com.jobportal.dto.ApiModels.UserResponse;
 import com.jobportal.entity.User;
 import com.jobportal.exception.ResourceNotFoundException;
 import com.jobportal.repository.ApplicationRepository;

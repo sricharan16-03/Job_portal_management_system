@@ -1,14 +1,17 @@
 package com.jobportal.service;
 
-import com.jobportal.dto.*;
+import com.jobportal.dto.ApiModels.AuthResponse;
+import com.jobportal.dto.ApiModels.GoogleAuthRequest;
+import com.jobportal.dto.ApiModels.LoginRequest;
+import com.jobportal.dto.ApiModels.RegisterRequest;
 import com.jobportal.entity.User;
-import com.jobportal.exception.ResourceNotFoundException;
 import com.jobportal.repository.UserRepository;
 import com.jobportal.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -42,20 +45,7 @@ public class AuthService {
 
         user = userRepository.save(user);
 
-        var userDetails = new org.springframework.security.core.userdetails.User(
-                user.getEmail(), user.getPassword(),
-                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
-        );
-        String token = jwtUtil.generateToken(userDetails);
-
-        return AuthResponse.builder()
-                .token(token)
-                .type("Bearer")
-                .id(user.getId())
-                .name(user.getName())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .build();
+        return buildAuthResponse(user);
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -66,30 +56,15 @@ public class AuthService {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        var userDetails = new org.springframework.security.core.userdetails.User(
-                user.getEmail(), user.getPassword(),
-                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
-        );
-        String token = jwtUtil.generateToken(userDetails);
-
-        return AuthResponse.builder()
-                .token(token)
-                .type("Bearer")
-                .id(user.getId())
-                .name(user.getName())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .build();
+        return buildAuthResponse(user);
     }
 
     public AuthResponse googleAuth(GoogleAuthRequest request) {
-        // Check if user already exists by email
         var existingUser = userRepository.findByEmail(request.getEmail());
         
         User user;
         if (existingUser.isPresent()) {
             user = existingUser.get();
-            // Update Google UID if not set
             if (user.getGoogleUid() == null) {
                 user.setGoogleUid(request.getGoogleUid());
                 user.setEmailVerified(true);
@@ -110,8 +85,13 @@ public class AuthService {
             user = userRepository.save(user);
         }
 
-        var userDetails = new org.springframework.security.core.userdetails.User(
-                user.getEmail(), user.getPassword(),
+        return buildAuthResponse(user);
+    }
+
+    private AuthResponse buildAuthResponse(User user) {
+        UserDetails userDetails = new org.springframework.security.core.userdetails.User(
+                user.getEmail(),
+                user.getPassword(),
                 Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
         );
         String token = jwtUtil.generateToken(userDetails);
@@ -126,4 +106,3 @@ public class AuthService {
                 .build();
     }
 }
-

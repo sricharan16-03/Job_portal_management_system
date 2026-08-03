@@ -1,8 +1,8 @@
 package com.jobportal.controller;
 
-import com.jobportal.dto.JobRequest;
-import com.jobportal.dto.JobResponse;
-import com.jobportal.dto.EmployerAnalyticsResponse;
+import com.jobportal.dto.ApiModels.EmployerAnalyticsResponse;
+import com.jobportal.dto.ApiModels.JobRequest;
+import com.jobportal.dto.ApiModels.JobResponse;
 import com.jobportal.service.JobService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
