@@ -11,12 +11,12 @@ async function callGemini(prompt) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   })
-  
+
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}))
     throw new Error(errorData?.error?.message || `API Error: ${res.status}`)
   }
-  
+
   const data = await res.json()
   return data.candidates?.[0]?.content?.parts?.[0]?.text || ''
 }
@@ -71,10 +71,10 @@ Return ONLY a valid JSON array. No markdown, no explanation:
 
     try {
       const raw = await callGemini(prompt)
-      // Robust JSON extraction in case Gemini wraps it with random text
+
       const match = raw.match(/\[[\s\S]*\]/)
       if (!match) throw new Error("AI did not return a valid JSON array")
-      
+
       const list = JSON.parse(match[0])
       setQuestions({ role, stack: techStack, experience, list })
       toast.success(`${list.length} questions generated!`)
@@ -121,7 +121,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
   return (
     <div className="container" style={{ marginTop: 48, marginBottom: 64, maxWidth: 860 }}>
 
-      {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 40 }}>
         <div className="section-eyebrow" style={{ margin: '0 auto 16px', width: 'fit-content' }}>
           <Sparkles size={14} /> Gemini AI Powered
@@ -134,10 +133,8 @@ Return ONLY a valid JSON array. No markdown, no explanation:
         </p>
       </div>
 
-      {/* Config Card */}
       <div className="card" style={{ padding: 36, marginBottom: 32 }}>
 
-        {/* Role + Stack */}
         <div className="grid-2" style={{ gap: 16, marginBottom: 20 }}>
           <div className="form-group" style={{ marginBottom: 0 }}>
             <label>Target Job Role *</label>
@@ -151,7 +148,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
           </div>
         </div>
 
-        {/* Experience Level */}
         <div className="form-group" style={{ marginBottom: 20 }}>
           <label>Experience Level</label>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -165,7 +161,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
           </div>
         </div>
 
-        {/* Question Types */}
         <div className="form-group" style={{ marginBottom: 20 }}>
           <label>Question Types <span style={{ color: 'var(--ink-muted)', fontWeight: 400 }}>(select all that apply)</span></label>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -185,7 +180,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
           </div>
         </div>
 
-        {/* Count + Generate */}
         <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>
           <div className="form-group" style={{ marginBottom: 0, minWidth: 160 }}>
             <label>Number of Questions</label>
@@ -202,10 +196,9 @@ Return ONLY a valid JSON array. No markdown, no explanation:
         </div>
       </div>
 
-      {/* Results */}
       {questions && (
         <div className="fade-in">
-          {/* Result Header */}
+
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
             <div>
@@ -227,7 +220,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
             </div>
           </div>
 
-          {/* Question Cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {questions.list.map((q, idx) => (
               <div key={idx} style={{
@@ -236,7 +228,7 @@ Return ONLY a valid JSON array. No markdown, no explanation:
                 borderLeft: `4px solid ${TYPE_COLORS[q.type] || 'var(--neon-blue)'}`,
                 backdropFilter: 'var(--blur)', transition: 'all var(--spring)',
               }}>
-                {/* Type badge + Copy */}
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                   <span style={{
                     fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase',
@@ -253,13 +245,11 @@ Return ONLY a valid JSON array. No markdown, no explanation:
                   </button>
                 </div>
 
-                {/* Question */}
                 <div style={{ fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.5,
                   color: 'var(--ink)', marginBottom: 16 }}>
                   "{q.question}"
                 </div>
 
-                {/* Expected Signal */}
                 <div style={{ padding: '12px 16px', background: 'rgba(16,185,129,0.06)',
                   border: '1px solid rgba(16,185,129,0.18)', borderRadius: 10, marginBottom: 10 }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--green)',
@@ -269,7 +259,6 @@ Return ONLY a valid JSON array. No markdown, no explanation:
                   <div style={{ fontSize: '0.88rem', color: 'var(--ink-soft)' }}>{q.expectedSignal}</div>
                 </div>
 
-                {/* Follow-up */}
                 <div style={{ padding: '10px 14px', background: 'rgba(139,92,246,0.06)',
                   border: '1px solid rgba(139,92,246,0.2)', borderRadius: 10 }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--neon-purple)',

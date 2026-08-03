@@ -6,7 +6,6 @@ import { MapPin, Navigation, Loader, Search, X, Crosshair, List, Map } from 'luc
 import { jobAPI } from '../api/api'
 import { useNavigate } from 'react-router-dom'
 
-// Fix Leaflet's default icon path issue with bundlers
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -14,7 +13,6 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
 })
 
-// Custom neon blue job marker
 const jobIcon = L.divIcon({
   className: '',
   html: `<div style="
@@ -33,7 +31,6 @@ const jobIcon = L.divIcon({
   popupAnchor: [0, -34],
 })
 
-// User location marker
 const userIcon = L.divIcon({
   className: '',
   html: `<div style="
@@ -48,7 +45,6 @@ const userIcon = L.divIcon({
   popupAnchor: [0, -12],
 })
 
-// Haversine formula
 function haversineDistance(lat1, lon1, lat2, lon2) {
   const R = 6371
   const dLat = ((lat2 - lat1) * Math.PI) / 180
@@ -61,7 +57,6 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
 }
 
-// Known city coords for fallback
 const CITY_COORDS = {
   mumbai: { lat: 19.076, lng: 72.8777 },
   delhi: { lat: 28.6139, lng: 77.209 },
@@ -98,7 +93,6 @@ function getJobCoords(job) {
   return null
 }
 
-// Component to fly to user location on map
 function FlyToUser({ position }) {
   const map = useMap()
   useEffect(() => {
@@ -107,7 +101,6 @@ function FlyToUser({ position }) {
   return null
 }
 
-// Nominatim address autocomplete
 async function searchAddress(query) {
   if (!query || query.length < 3) return []
   try {
@@ -136,14 +129,13 @@ export default function JobMapView() {
   const [locating, setLocating] = useState(false)
   const [locationError, setLocationError] = useState(null)
   const [radius, setRadius] = useState(50)
-  const [viewMode, setViewMode] = useState('map') // 'map' | 'list'
+  const [viewMode, setViewMode] = useState('map') 
   const [selectedJob, setSelectedJob] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
   const searchTimeoutRef = useRef(null)
 
-  // Fetch all jobs
   useEffect(() => {
     jobAPI.getAll({})
       .then(r => setJobs(r.data || []))
@@ -151,7 +143,6 @@ export default function JobMapView() {
       .finally(() => setLoading(false))
   }, [])
 
-  // Address search debounce
   useEffect(() => {
     if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current)
     if (!searchQuery.trim()) { setSuggestions([]); return }
@@ -194,7 +185,6 @@ export default function JobMapView() {
     setSuggestions([])
   }, [])
 
-  // Jobs with coordinates and optional distance
   const mappableJobs = jobs
     .map(job => {
       const coords = getJobCoords(job)
@@ -212,7 +202,7 @@ export default function JobMapView() {
 
   const mapCenter = userLocation
     ? [userLocation.lat, userLocation.lng]
-    : [20.5937, 78.9629] // Default: center of India
+    : [20.5937, 78.9629] 
 
   if (loading) {
     return (
@@ -225,7 +215,7 @@ export default function JobMapView() {
 
   return (
     <div className="job-map-root">
-      {/* Header */}
+
       <div className="job-map-header">
         <div>
           <h2 style={{ marginBottom: 4 }}>Job Map</h2>
@@ -249,9 +239,8 @@ export default function JobMapView() {
         </div>
       </div>
 
-      {/* Controls Bar */}
       <div className="job-map-controls">
-        {/* Address Search */}
+
         <div className="job-map-search-wrap">
           <div className="job-map-search">
             <Search size={16} style={{ color: 'var(--ink-muted)', flexShrink: 0 }} />
@@ -280,7 +269,6 @@ export default function JobMapView() {
           )}
         </div>
 
-        {/* GPS Button */}
         <button
           className={`btn btn-sm ${userLocation ? 'btn-success' : 'btn-outline'}`}
           onClick={requestLocation}
@@ -291,7 +279,6 @@ export default function JobMapView() {
           {locating ? 'Locating...' : userLocation ? 'GPS Active' : 'Use GPS'}
         </button>
 
-        {/* Radius Selector */}
         {userLocation && (
           <div className="job-map-radius">
             <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', whiteSpace: 'nowrap' }}>Radius:</span>
@@ -315,7 +302,6 @@ export default function JobMapView() {
         </div>
       )}
 
-      {/* Stats Bar */}
       <div className="job-map-stats">
         <span>
           <span style={{ color: 'var(--neon-blue)', fontWeight: 700, fontFamily: 'var(--mono)' }}>
@@ -330,7 +316,6 @@ export default function JobMapView() {
         )}
       </div>
 
-      {/* MAP VIEW */}
       {viewMode === 'map' && (
         <div className="job-map-container">
           <MapContainer
@@ -346,7 +331,6 @@ export default function JobMapView() {
 
             {userLocation && <FlyToUser position={userLocation} />}
 
-            {/* User location marker */}
             {userLocation && (
               <>
                 <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon}>
@@ -370,7 +354,6 @@ export default function JobMapView() {
               </>
             )}
 
-            {/* Job markers */}
             {nearbyJobs.map(job => (
               <Marker
                 key={job.id}
@@ -418,7 +401,6 @@ export default function JobMapView() {
             ))}
           </MapContainer>
 
-          {/* Selected Job Detail Panel */}
           {selectedJob && (
             <div className="job-map-detail-panel">
               <button
@@ -459,7 +441,6 @@ export default function JobMapView() {
         </div>
       )}
 
-      {/* LIST VIEW */}
       {viewMode === 'list' && (
         <div className="job-map-list">
           {nearbyJobs.length === 0 ? (

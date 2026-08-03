@@ -3,9 +3,8 @@ import { jobAPI } from '../../api/api'
 import JobCard from '../../components/JobCard'
 import { MapPin, Navigation, Loader, AlertCircle, Zap } from 'lucide-react'
 
-// Haversine formula for calculating distance between two lat/lng points
 function haversineDistance(lat1, lon1, lat2, lon2) {
-  const R = 6371 // Earth radius in km
+  const R = 6371 
   const dLat = ((lat2 - lat1) * Math.PI) / 180
   const dLon = ((lon2 - lon1) * Math.PI) / 180
   const a =
@@ -18,7 +17,6 @@ function haversineDistance(lat1, lon1, lat2, lon2) {
   return R * c
 }
 
-// Known city coordinates for matching jobs by location name
 const CITY_COORDS = {
   'mumbai': { lat: 19.076, lng: 72.8777 },
   'delhi': { lat: 28.6139, lng: 77.209 },
@@ -41,11 +39,11 @@ const CITY_COORDS = {
 }
 
 function getJobCoords(job) {
-  // Use stored coordinates first
+
   if (job.latitude && job.longitude) {
     return { lat: job.latitude, lng: job.longitude }
   }
-  // Try to match location name to known city
+
   if (job.location) {
     const locLower = job.location.toLowerCase().trim()
     for (const [city, coords] of Object.entries(CITY_COORDS)) {
@@ -66,7 +64,7 @@ export default function JobsNearMe() {
   const [jobs, setJobs] = useState([])
   const [filteredJobs, setFilteredJobs] = useState([])
   const [loading, setLoading] = useState(true)
-  const [radius, setRadius] = useState(50) // km
+  const [radius, setRadius] = useState(50) 
 
   useEffect(() => {
     jobAPI.getAll({}).then(r => {

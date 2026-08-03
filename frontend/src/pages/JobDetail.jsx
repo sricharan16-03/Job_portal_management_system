@@ -104,7 +104,7 @@ export default function JobDetail() {
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: '0.85rem', color: 'var(--gray)' }}>
               <Users size={14} />
               <span><strong style={{ color: 'var(--white)' }}>{job.applicationCount}</strong> applicants</span>
-              
+
               <button 
                 className="btn btn-outline btn-sm" 
                 style={{ marginLeft: 16, display: 'flex', gap: 6 }}

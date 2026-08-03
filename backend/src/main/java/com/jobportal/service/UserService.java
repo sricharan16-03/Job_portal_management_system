@@ -73,12 +73,11 @@ public class UserService {
         Files.copy(file.getInputStream(), filePath);
 
         String resumeUrl = "/uploads/resumes/" + fileName;
-        
-        // Reward 10 trust score points for uploading a resume for the first time
+
         if (user.getResumeUrl() == null || user.getResumeUrl().trim().isEmpty() || (user.getTrustScore() != null && user.getTrustScore() == 20)) {
             user.setTrustScore((user.getTrustScore() != null ? user.getTrustScore() : 0) + 10);
         }
-        
+
         user.setResumeUrl(resumeUrl);
         userRepository.save(user);
 
@@ -130,31 +129,31 @@ public class UserService {
     public void sendOtp(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
-        
+
         if (Boolean.TRUE.equals(user.getEmailVerified())) {
             throw new IllegalStateException("Email is already verified");
         }
-        
+
         String otp = String.format("%06d", new java.util.Random().nextInt(999999));
         user.setOtp(otp);
         user.setOtpExpiry(java.time.LocalDateTime.now().plusMinutes(10));
         userRepository.save(user);
-        
+
         emailService.sendOtpEmail(email, otp);
     }
-    
+
     public void verifyOtp(String email, String otp) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
-                
+
         if (user.getOtp() == null || user.getOtpExpiry() == null || java.time.LocalDateTime.now().isAfter(user.getOtpExpiry())) {
             throw new IllegalArgumentException("OTP is expired or invalid");
         }
-        
+
         if (!user.getOtp().equals(otp)) {
             throw new IllegalArgumentException("Invalid OTP");
         }
-        
+
         user.setEmailVerified(true);
         user.setOtp(null);
         user.setOtpExpiry(null);

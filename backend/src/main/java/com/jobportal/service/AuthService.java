@@ -61,7 +61,7 @@ public class AuthService {
 
     public AuthResponse googleAuth(GoogleAuthRequest request) {
         var existingUser = userRepository.findByEmail(request.getEmail());
-        
+
         User user;
         if (existingUser.isPresent()) {
             user = existingUser.get();
@@ -72,7 +72,7 @@ public class AuthService {
                 user = userRepository.save(user);
             }
         } else {
-            // Auto-register as STUDENT
+
             user = User.builder()
                     .name(request.getName())
                     .email(request.getEmail())

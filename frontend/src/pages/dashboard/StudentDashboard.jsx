@@ -288,7 +288,6 @@ export default function StudentDashboard() {
           ))}
         </div>
 
-        {/* REAL-TIME APPLICATION TRACKER */}
         {tab === 'tracker' && (
           <div>
             <div className="dash-header"><h2>Real-Time Application Tracker</h2><p>Live status updates for all your applications</p></div>
@@ -325,7 +324,6 @@ export default function StudentDashboard() {
           </div>
         )}
 
-        {/* APPLICATIONS LIST */}
         {tab === 'applications' && (
           <div>
             <div className="dash-header flex-between" style={{ flexWrap: 'wrap', gap: 16 }}>
@@ -367,19 +365,16 @@ export default function StudentDashboard() {
           </div>
         )}
 
-        {/* JOB MAP */}
         {tab === 'jobmap' && (
           <div>
             <JobMapView />
           </div>
         )}
 
-        {/* MESSAGES */}
         {tab === 'messages' && (
           <div><div className="dash-header"><h2>Messages</h2><p>Communicate with employers about your applications</p></div><MessagingPanel /></div>
         )}
 
-        {/* PROFILE & TRUST */}
         {tab === 'profile' && (
           <div>
             <div className="dash-header"><h2>Profile & Trust</h2><p>Update your info and verify your identity</p></div>
@@ -402,7 +397,6 @@ export default function StudentDashboard() {
           </div>
         )}
 
-        {/* RESUME */}
         {tab === 'resume' && (
           <div>
             <div className="dash-header"><h2>Resume</h2><p>Upload your resume (PDF or DOC, max 10MB)</p></div>

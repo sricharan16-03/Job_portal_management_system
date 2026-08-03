@@ -76,7 +76,6 @@ export default function Login() {
           <p className="auth-sub">Access your job portal dashboard</p>
         </div>
 
-        {/* Google Sign-In Button */}
         <button
           type="button"
           className="google-signin-btn"

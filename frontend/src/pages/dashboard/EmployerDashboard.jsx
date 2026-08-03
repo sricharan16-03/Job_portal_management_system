@@ -56,7 +56,6 @@ function JobModal({ job, onClose, onSave }) {
   const locTimeoutRef = useRef(null)
   const isEditing = Boolean(job?.id)
 
-  // Autocomplete location
   const handleLocationChange = useCallback((val) => {
     setForm(c => ({ ...c, location: val, latitude: null, longitude: null }))
     if (locTimeoutRef.current) clearTimeout(locTimeoutRef.current)
@@ -348,8 +347,7 @@ function MessagingPanel() {
       <div className="msg-main">
         <div className="msg-messages">
           {currentMessages.map(m => {
-            // Student's message ('me' in localStorage) or System message -> display on left as 'system' style
-            // Employer's message ('employer' in localStorage) -> display on right as 'me' style
+
             const bubbleClass = m.from === 'employer' ? 'me' : 'system'
             return (
               <div key={m.id} className={`msg-bubble ${bubbleClass}`}>

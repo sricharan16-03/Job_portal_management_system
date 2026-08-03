@@ -45,7 +45,7 @@ public class FileController {
                 return MediaType.parseMediaType(detectedType);
             }
         } catch (Exception ignored) {
-            // Fall back to extension-based detection below.
+
         }
 
         String name = file.getFileName().toString().toLowerCase();

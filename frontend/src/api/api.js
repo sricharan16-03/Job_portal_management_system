@@ -5,14 +5,12 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Auth interceptor
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('jp_token')
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
-// Response interceptor
 api.interceptors.response.use(
   (res) => res,
   (err) => {
@@ -25,14 +23,12 @@ api.interceptors.response.use(
   }
 )
 
-// --- AUTH ---
 export const authAPI = {
   register: (data) => api.post('/auth/register', data),
   login: (data) => api.post('/auth/login', data),
   googleAuth: (data) => api.post('/auth/google', data),
 }
 
-// --- JOBS ---
 export const jobAPI = {
   getAll: (params) => api.get('/jobs', { params }),
   getById: (id) => api.get(`/jobs/${id}`),
@@ -43,7 +39,6 @@ export const jobAPI = {
   getMyAnalytics: () => api.get('/jobs/my/analytics'),
 }
 
-// --- APPLICATIONS ---
 export const applicationAPI = {
   apply: (data) => api.post('/applications', data),
   getMyApplications: () => api.get('/applications/my'),
@@ -52,7 +47,6 @@ export const applicationAPI = {
   getAll: () => api.get('/applications/all'),
 }
 
-// --- USER ---
 export const userAPI = {
   getProfile: () => api.get('/users/profile'),
   updateProfile: (data) => api.put('/users/profile', data),
